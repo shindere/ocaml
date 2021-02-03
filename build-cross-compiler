@@ -32,4 +32,4 @@ make runtime
 # make CAMLRUN=ocamlrun coreall
 # make CAMLRUN=ocamlrun ocamlc
 # make ocamllex ocamltools library
-make CAMLRUN=ocamlrun ocamlopt
+# make CAMLRUN=ocamlrun ocamlopt
