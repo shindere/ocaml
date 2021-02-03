@@ -30,5 +30,6 @@ make runtime
 # runtime, which we don't want. Thus we include coreall's recipe here but
 # using the already installed runtime:
 # make CAMLRUN=ocamlrun coreall
-make CAMLRUN=ocamlrun ocamlc
+# make CAMLRUN=ocamlrun ocamlc
 # make ocamllex ocamltools library
+make CAMLRUN=ocamlrun ocamlopt
