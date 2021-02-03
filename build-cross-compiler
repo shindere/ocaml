@@ -25,3 +25,10 @@ make runtime
 # Then, we configure andcompile the compiler, minus the runtime since
 # it has just been compiled.
 # For this stage we rely on the already installed compiler and runtime
+./configure --build=$build --host=$host --target=$target
+# Now we build coreall, but not directly because that would re-build the
+# runtime, which we don't want. Thus we include coreall's recipe here but
+# using the already installed runtime:
+# make CAMLRUN=ocamlrun coreall
+make CAMLRUN=ocamlrun ocamlc
+# make ocamllex ocamltools library
