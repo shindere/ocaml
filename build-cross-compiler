@@ -48,4 +48,7 @@ cd ..
 
 make CAMLRUN=ocamlrun ocamlc
 
-# Use the cross-compiler to build the stdlib that will run on the target
+# (TODO?) Use the cross-compiler to build the stdlib that will run on the target
+
+# Build the native cross-compiler
+make CAMLRUN=ocamlrun ocamlopt
