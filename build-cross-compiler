@@ -1,0 +1,27 @@
+#!/bin/sh
+set -ex
+# Configures and builds a cross compiler un amd64 for arm64
+# Requirement: apt install gcc-aarch64-linux-gnu
+
+build=x86_64-pc-linux-gnu
+host=x86_64-pc-linux-gnu
+target=aarch64-linux-gnu
+
+# Save and override a file
+override()
+{
+  file=$1
+  echo Overriding configuration file $file
+  mv $file $file.generated
+  cp $file.arm64 $file
+}
+
+# First, we configure and build the runtime for the target architecture
+# For thisstage we pass the target architecture as argument of --host
+# to tell configure that this is where the runtime will be executed
+./configure --build=$build --host=$target
+make runtime
+
+# Then, we configure andcompile the compiler, minus the runtime since
+# it has just been compiled.
+# For this stage we rely on the already installed compiler and runtime
