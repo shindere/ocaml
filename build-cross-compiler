@@ -5,7 +5,7 @@ set -ex
 
 # Path to the installed bytecode compiler
 
-# ocamlc=/home/seb/local/ocaml/bin/ocamlc
+ocamlc=/home/seb/local/ocaml/bin/ocamlc
 
 build=x86_64-pc-linux-gnu
 host=x86_64-pc-linux-gnu
@@ -37,3 +37,4 @@ make -C runtime allopt
 make CAMLRUN=ocamlrun CAMLC=ocamlc CAMLLEX=ocamllex ocamlopt
 
 # Use the cross-compiler to build the stdlib that will run on the target
+make -C stdlib CAMLRUN=ocamlrun CAMLC=$ocamlc allopt
