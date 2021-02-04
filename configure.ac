@@ -930,7 +930,7 @@ arch=none
 model=default
 system=unknown
 
-AS_CASE([$host],
+AS_CASE([$target],
   [[i[3456]86-*-linux*]],
     [arch=i386; system=linux_elf],
   [[i[3456]86-*-*bsd*]],
