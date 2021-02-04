@@ -11,6 +11,10 @@ build=x86_64-pc-linux-gnu
 host=x86_64-pc-linux-gnu
 target=aarch64-linux-gnu
 
+# Print the messages in english
+
+export LC_ALL=C
+
 # Save and override a file
 override()
 {
