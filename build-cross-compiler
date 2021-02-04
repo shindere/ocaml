@@ -5,7 +5,7 @@ set -ex
 
 # Path to the installed bytecode compiler
 
-ocamlc=/home/seb/local/ocaml/bin/ocamlc
+# ocamlc=/home/seb/local/ocaml/bin/ocamlc
 
 build=x86_64-pc-linux-gnu
 host=x86_64-pc-linux-gnu
@@ -29,11 +29,11 @@ make -C runtime allopt
 # Then, we configure and compile the cross-compiler, minus the runtime since
 # it has just been built.
 # For this stage we rely on the already installed compiler and runtime
-# ./configure --build=$build --host=$host --target=$target
+./configure --build=$build --host=$host --target=$target
 # Build the (native) cross-compiler
 # To build the cross-compiler, we don't need to built the standard library.
 # Indeed, the cross-compiler can use the already installed standard library
 
-# make CAMLRUN=ocamlrun ocamlopt.opt
+make CAMLRUN=ocamlrun CAMLC=ocamlc CAMLLEX=ocamllex ocamlopt
 
-# (TODO?) Use the cross-compiler to build the stdlib that will run on the target
+# Use the cross-compiler to build the stdlib that will run on the target
