@@ -1070,7 +1070,12 @@ AS_CASE([$arch],
 
 # Assembler
 
-AS_IF([test -n "$host_alias"], [toolpref="${host_alias}-"], [toolpref=""])
+AS_IF([test -n "$target_alias"],
+
+  [toolpref="${target_alias}-"],
+  [AS_IF([test -n "$host_alias"],
+    [toolpref="${host_alias}-"],
+    [toolpref=])])
 
 # We first compute default values for as and aspp
 # If values have been given by the user then they take precedence over

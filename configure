@@ -14114,10 +14114,14 @@ esac
 
 # Assembler
 
-if test -n "$host_alias"; then :
+if test -n "$target_alias"; then :
+  toolpref="${target_alias}-"
+else
+  if test -n "$host_alias"; then :
   toolpref="${host_alias}-"
 else
-  toolpref=""
+  toolpref=
+fi
 fi
 
 # We first compute default values for as and aspp
