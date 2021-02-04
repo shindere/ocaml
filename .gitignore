@@ -42,6 +42,7 @@ _build
 
 /Makefile.build_config
 /Makefile.config
+/Makefile.runtime.config
 /autom4te.cache
 /ocamlc
 /config.cache
