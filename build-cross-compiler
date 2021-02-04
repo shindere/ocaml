@@ -24,31 +24,16 @@ override()
 # For this stage we pass the target architecture as argument of --host
 # to tell configure that this is where the runtime will be executed
 ./configure --build=$build --host=$target
-make runtime
+make -C runtime allopt
 
 # Then, we configure and compile the cross-compiler, minus the runtime since
 # it has just been built.
 # For this stage we rely on the already installed compiler and runtime
-./configure --build=$build --host=$host --target=$target
+# ./configure --build=$build --host=$host --target=$target
+# Build the (native) cross-compiler
+# To build the cross-compiler, we don't need to built the standard library.
+# Indeed, the cross-compiler can use the already installed standard library
 
-# Build the standard library which will be used to buld the cross-compiler
-# Is this required, or should we use the already installed stdlib, here?
-
-make -C stdlib CAMLC="$ocamlc -use-prims ../runtime/primitives" all
-
-# Install the compiled stdlib in boot so that it can be used t build
-# the cross compiler
-cd stdlib
-cp stdlib.cma std_exit.cmo *.cmi camlheader ../boot/
-cd ../boot
-ln -sf ../runtime/libcamlrun.a .
-cd ..
-
-# Build the cross-compiler
-
-make CAMLRUN=ocamlrun ocamlc
+# make CAMLRUN=ocamlrun ocamlopt.opt
 
 # (TODO?) Use the cross-compiler to build the stdlib that will run on the target
-
-# Build the native cross-compiler
-make CAMLRUN=ocamlrun ocamlopt
