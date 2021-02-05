@@ -24,29 +24,41 @@ override()
   cp $file.arm64 $file
 }
 
-# First, we configure and build the runtime for the target architecture
+# First, we configure and build the native and bytecode runtimes
+# for the target architecture
 # For this stage we pass the target architecture as argument of --host
-# to tell configure that this is where the runtime will be executed
+# to tell configure that this is where the runtimes will be executed
 ./configure --build=$build --host=$target
-make -C runtime allopt
+make -C runtime all allopt
 
 # Save Makefile.config because we want to keep the value of the C compiler
 
 cp Makefile.config Makefile.runtime.config
 
-# Then, we configure and compile the cross-compiler, minus the runtime since
-# it has just been built.
+# Then, we configure and compile the cross-compiler, minus the runtimes
+# since they have just been built.
 # For this stage we rely on the already installed compiler and runtime
 ./configure --build=$build --host=$host --target=$target
 
 # Replace CC by the one used to compile the runtime
 sed -i s/CC=.*/CC=`grep ^CC= Makefile.runtime.config | cut -d= -f2`/ Makefile.config
 
-# Build the (native) cross-compiler
-# To build the cross-compiler, we don't need to built the standard library.
-# Indeed, the cross-compiler can use the already installed standard library
+# Build the cross-compilers
+# To build the cross-compilers, we don't need to build the standard
+# libraries (neither the bytecode nor the native one)
+# Indeed, the cross-compilers can use the already installed standard
+# libraries
 
+# Build the bytecode version of the bytecode cross-compiler ocamlc
+make CAMLRUN=ocamlrun CAMLC=ocamlc CAMLLEX=ocamllex ocamlc
+
+# Use the bytecode cross-compiler to build the stdlib that will run
+# on the target
+make -C stdlib CAMLRUN=ocamlrun CAMLC=$ocamlc all
+
+# Build the bytecode version of the native cross-compiler ocamlopt
 make CAMLRUN=ocamlrun CAMLC=ocamlc CAMLLEX=ocamllex ocamlopt
 
-# Use the cross-compiler to build the stdlib that will run on the target
+# Use the native cross-compiler to build the stdlib that will run
+# on the target
 make -C stdlib CAMLRUN=ocamlrun CAMLC=$ocamlc allopt
