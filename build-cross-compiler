@@ -59,6 +59,8 @@ make -C stdlib CAMLRUN=ocamlrun CAMLC=$ocamlc all
 # Build ocamllex
 make CAMLRUN=ocamlrun CAMLC=ocamlc CAMLLEX=ocamllex CAMLYACC=ocamlyacc ocamllex
 
+# Build the tools
+make CAMLRUN=ocamlrun CAMLC=ocamlc ocamltools
 
 # Build the bytecode version of the native cross-compiler ocamlopt
 make CAMLRUN=ocamlrun CAMLC=ocamlc CAMLLEX=ocamllex ocamlopt
