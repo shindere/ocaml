@@ -68,6 +68,9 @@ make CAMLRUN=ocamlrun CAMLC=ocamlc CAMLLEX=ocamllex CAMLYACC=ocamlyacc ocamllex
 # Build the tools
 make CAMLRUN=ocamlrun CAMLC=ocamlc ocamltools
 
+# Build other libraries
+make CAMLRUN=ocamlrun OCAMLC=ocamlc otherlibraries
+
 # Build the bytecode version of the native cross-compiler ocamlopt
 make CAMLRUN=ocamlrun CAMLC=ocamlc CAMLLEX=ocamllex ocamlopt
 
