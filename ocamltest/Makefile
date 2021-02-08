@@ -194,9 +194,9 @@ flags := -g -nostdlib $(include_directories) \
   -strict-sequence -safe-string -strict-formats \
   -w +a-4-9-41-42-44-45-48 -warn-error A
 
-ocamlc = $(BEST_OCAMLC) $(flags)
+ocamlc = $(BEST_OCAMLC)
 
-ocamlopt = $(BEST_OCAMLOPT) $(flags)
+ocamlopt = $(BEST_OCAMLOPT)
 
 ocamldep := $(BEST_OCAMLDEP)
 depflags := -slash
@@ -228,21 +228,21 @@ $(eval $(call PROGRAM_SYNONYM,ocamltest))
 ocamltest_unix.%: flags+=$(unix_include) -opaque
 
 ocamltest$(EXE): $(deps_byte) $(bytecode_modules)
-	$(ocamlc_cmd) $(unix_include)-custom -o $@ $^
+	$(ocamlc_cmd) $(flags) $(unix_include)-custom -o $@ $^
 
 %.cmo: %.ml $(deps_byte)
-	$(ocamlc) -c $<
+	$(ocamlc) $(flags) -c $<
 
 $(eval $(call PROGRAM_SYNONYM,ocamltest.opt))
 
 ocamltest.opt$(EXE): $(deps_opt) $(native_modules)
-	$(ocamlopt_cmd) $(unix_include)-o $@ $^
+	$(ocamlopt_cmd) $(flags) $(unix_include)-o $@ $^
 
 %.cmx: %.ml $(deps_opt)
-	$(ocamlopt) -c $<
+	$(ocamlopt) $(flags) -c $<
 
 %.cmi: %.mli $(deps_byte)
-	$(ocamlc) -c $<
+	$(ocamlc) $(flags) -c $<
 
 %.ml %.mli: %.mly
 	$(ocamlyacc) $<
