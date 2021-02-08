@@ -50,16 +50,16 @@ ifeq "$(FLEXDLL_SUBMODULE_PRESENT)" ""
   CAMLOPT_CMD = $(CAMLOPT)
   OCAMLOPT_CMD = $(OCAMLOPT)
   MKLIB_CMD = $(MKLIB)
-  ocamlc_cmd = $(ocamlc)
-  ocamlopt_cmd = $(ocamlopt)
+  ocamlc_cmd = $(CAMLC)
+  ocamlopt_cmd = $(CAMLOPT)
 else
   FLEXLINK_ENV = \
     OCAML_FLEXLINK="$(ROOTDIR)/boot/ocamlrun $(ROOTDIR)/flexdll/flexlink.exe"
   CAMLOPT_CMD = $(FLEXLINK_ENV) $(CAMLOPT)
   OCAMLOPT_CMD = $(FLEXLINK_ENV) $(OCAMLOPT)
   MKLIB_CMD = $(FLEXLINK_ENV) $(MKLIB)
-  ocamlc_cmd = $(FLEXLINK_ENV) $(ocamlc)
-  ocamlopt_cmd = $(FLEXLINK_ENV) $(ocamlopt)
+  ocamlc_cmd = $(FLEXLINK_ENV) $(CAMLC)
+  ocamlopt_cmd = $(FLEXLINK_ENV) $(CAMLOPT)
 endif
 
 OPTCOMPFLAGS=
