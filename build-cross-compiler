@@ -35,6 +35,9 @@ make -C runtime all allopt
 
 cp Makefile.config Makefile.runtime.config
 
+# Write MKDLL
+make mkdll.conf
+
 # Then, we configure and compile the cross-compiler, minus the runtimes
 # since they have just been built.
 # For this stage we rely on the already installed compiler and runtime
