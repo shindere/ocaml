@@ -18,6 +18,7 @@
 ROOTDIR = ..
 
 include $(ROOTDIR)/Makefile.common
+-include $(ROOTDIR)/mkdll.conf
 
 ifeq "$(UNIX_OR_WIN32)" "win32"
 ifeq "$(wildcard $(ROOTDIR)/flexdll/Makefile)" ""
