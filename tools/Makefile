@@ -17,6 +17,7 @@ MAKEFLAGS := -r -R
 ROOTDIR = ..
 
 include $(ROOTDIR)/Makefile.common
+-include $(ROOTDIR)/Makefile.runtime.config
 
 DESTDIR ?=
 # Setup GNU make variables storing per-target source and target,

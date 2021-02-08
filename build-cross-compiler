@@ -44,7 +44,6 @@ cp Makefile.config Makefile.runtime.config
 sed -i \
   -e s/CC=.*/CC=`grep ^CC= Makefile.runtime.config | cut -d= -f2`/ \
   -e s/ARCMD=.*/ARCMD=`grep ^ARCMD= Makefile.runtime.config | cut -d= -f2`/ \
-  -e s/MKDLL=.*/MKDLL=`grep ^MKDLL= Makefile.runtime.config | cut -d= -f2`/ \
   Makefile.config
 
 # Build the cross-compilers

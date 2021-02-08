@@ -17,6 +17,7 @@
 
 ROOTDIR = .
 include Makefile.common
+-include mkdll.conf
 
 .PHONY: defaultentry
 ifeq "$(NATIVE_COMPILER)" "true"
@@ -1118,3 +1119,6 @@ config.status:
 	@echo "	make install"
 	@echo "should work."
 	@false
+
+mkdll.conf:
+	@echo MKDLL=$(MKDLL) > mkdll.conf
