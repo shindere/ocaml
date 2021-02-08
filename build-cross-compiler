@@ -31,7 +31,7 @@ override()
 ./configure --build=$build --host=$target
 make -C runtime all allopt
 
-# Save Makefile.config because we want to keep the value of the C compiler
+# Save Makefile.config because a few values will be useful
 
 cp Makefile.config Makefile.runtime.config
 
@@ -40,8 +40,12 @@ cp Makefile.config Makefile.runtime.config
 # For this stage we rely on the already installed compiler and runtime
 ./configure --build=$build --host=$host --target=$target
 
-# Replace CC by the one used to compile the runtime
-sed -i s/CC=.*/CC=`grep ^CC= Makefile.runtime.config | cut -d= -f2`/ Makefile.config
+# Replace CC and ARCMDby the ones used to compile the runtime
+sed -i \
+  -e s/CC=.*/CC=`grep ^CC= Makefile.runtime.config | cut -d= -f2`/ \
+  -e s/ARCMD=.*/ARCMD=`grep ^ARCMD= Makefile.runtime.config | cut -d= -f2`/ \
+  -e s/MKDLL=.*/MKDLL=`grep ^MKDLL= Makefile.runtime.config | cut -d= -f2`/ \
+  Makefile.config
 
 # Build the cross-compilers
 # To build the cross-compilers, we don't need to build the standard
