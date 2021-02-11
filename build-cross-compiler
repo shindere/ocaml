@@ -38,6 +38,9 @@ cp Makefile.config Makefile.runtime.config
 # Write MKDLL
 make mkdll.conf
 
+# Save the libraries we have built
+cp runtime/*.a runtime/*.so .
+
 # Then, we configure and compile the cross-compiler, minus the runtimes
 # since they have just been built.
 # For this stage we rely on the already installed compiler and runtime
@@ -82,6 +85,12 @@ make -C stdlib CAMLRUN=ocamlrun CAMLC=$ocamlc allopt
 
 make CAMLRUN=ocamlrun CAMLOPT=ocamlopt CAMLLEX=ocamllex CAMLYACC=ocamlyacc ocamllex.opt
 
-# build ocamlc.opt
+# Restore the runtime libraries
+mv *.a *.so runtime/
+
+# Make sure the libraries are more recent than their prereqs
+touch runtime/*.a runtime/*.so
+
+# Build ocamlc.opt
 
 make CAMLRUN=ocamlrun CAMLOPT="ocamlopt -g"
