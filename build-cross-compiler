@@ -84,3 +84,5 @@ make CAMLRUN=ocamlrun CAMLOPT=ocamlopt CAMLLEX=ocamllex CAMLYACC=ocamlyacc ocaml
 
 # Build ocamlc.opt
 make CAMLRUN=ocamlrun CAMLOPT="ocamlopt -g" ocamlc.opt
+# Build ocamlopt.opt
+make CAMLOPT="ocamlopt -g" ocamlopt.opt
