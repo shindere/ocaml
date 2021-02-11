@@ -81,3 +81,7 @@ make -C stdlib CAMLRUN=ocamlrun CAMLC=$ocamlc allopt
 # Build native lexer ocamllex.opt
 
 make CAMLRUN=ocamlrun CAMLOPT=ocamlopt CAMLLEX=ocamllex CAMLYACC=ocamlyacc ocamllex.opt
+
+# build ocamlc.opt
+
+make CAMLRUN=ocamlrun CAMLOPT="ocamlopt -g"
