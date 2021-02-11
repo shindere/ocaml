@@ -93,4 +93,6 @@ touch runtime/*.a runtime/*.so
 
 # Build ocamlc.opt
 
+echo Building ocamlc.opt
+
 make CAMLRUN=ocamlrun CAMLOPT="ocamlopt -g"
