@@ -1,7 +1,7 @@
 #!/bin/sh
 set -ex
 # Configures and builds a cross compiler on amd64 for arm64
-# Requirement: apt install gcc-aarch64-linux-gnu
+# Requirement: apt install gcc-aarch64-linux-gnu libc6-arm64-cross
 
 # Path to the installed bytecode compiler
 
