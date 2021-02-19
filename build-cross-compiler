@@ -1,7 +1,12 @@
 #!/bin/sh
 set -ex
 # Configures and builds a cross compiler on amd64 for arm64
-# Requirement: apt install gcc-aarch64-linux-gnu libc6-arm64-cross
+# Requirement: apt install gcc-aarch64-linux-gnu libc6-arm64-cross qemu-user-binfmt
+# Then to transparently execute ARM64 executables on an AMD64 architecture,
+# Either export this environment variable:
+# export QEMU_LD_PREFIX=/usr/aarch64-linux-gnu
+# Or, to do it system-wide, add the following line to /etc/qemu-binfmt.conf:
+# EXTRA_OPTS="-L /usr/aarch64-linux-gnu"
 
 # Path to the installed bytecode compiler
 
