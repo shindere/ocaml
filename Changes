@@ -62,6 +62,12 @@ Working version
   (Xavier Leroy, report by Luc Maranget and KC Sivaramakrishnan,
    review by Nicolás Ojeda Bär)
 
+- #12031: Use dedicated types to represent names of compilation units
+  and predefined exceptions in CMO files.
+  (Sébastien Hinderer, review by Florian Angeletti, Thomas Refis,
+  Gabriel Scherer, Vincent Laviron, Pierre Chambart, Luke Maurer,
+  Hugo Heuzard, Xavier Leroy and Damien Doligez)
+
 ### Build system:
 
 - #12198: continue the merge of the sub-makefiles into the root Makefile
