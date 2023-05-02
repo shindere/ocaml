@@ -263,7 +263,7 @@ let link_archive output_fun currpos_fun file_name units_required =
   try
     List.iter
       (fun cu ->
-         let Compunit n = cu.cu_name in
+         let n = Compunit.name cu.cu_name in
          let name = file_name ^ "(" ^ n ^ ")" in
          try
            link_compunit output_fun currpos_fun inchan name cu
@@ -781,17 +781,18 @@ let report_error ppf = function
       fprintf ppf "System error while copying file %s: %s" header msg
   | Wrong_link_order depset ->
       let l = DepSet.elements depset in
-      let depends_on ppf (Compunit dep, Compunit depending) =
-        fprintf ppf "%s depends on %s" depending dep
+      let depends_on ppf (dep, depending) =
+        fprintf ppf "%s depends on %s" (Compunit.name depending)
+                                       (Compunit.name dep)
       in
       fprintf ppf "@[<hov 2>Wrong link order: %a@]"
         (pp_print_list ~pp_sep:(fun ppf () -> fprintf ppf ",@ ") depends_on) l
-  | Multiple_definition(Compunit modname, file1, file2) ->
+  | Multiple_definition(compunit, file1, file2) ->
       fprintf ppf
         "@[<hov>Files %a@ and %a@ both define a module named %s@]"
         Location.print_filename file1
         Location.print_filename file2
-        modname
+        (Compunit.name compunit)
 
 
 let () =

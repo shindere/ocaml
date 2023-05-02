@@ -23,7 +23,7 @@ type error =
     Forward_reference of string * Cmo_format.compunit
   | Multiple_definition of string * Cmo_format.compunit
   | Not_an_object_file of string
-  | Illegal_renaming of string * string * string
+  | Illegal_renaming of Cmo_format.compunit * string * Cmo_format.compunit
   | File_not_found of string
 
 exception Error of error

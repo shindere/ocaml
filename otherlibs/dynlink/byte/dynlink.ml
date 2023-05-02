@@ -29,9 +29,7 @@ module Bytecode = struct
   module Unit_header = struct
     type t = Cmo_format.compilation_unit
 
-    let name (t : t) =
-      let Cmo_format.Compunit cu_name =  t.cu_name in
-      cu_name
+    let name (t : t) = Symtable.Compunit.name t.cu_name
     let crc _t = None
 
     let interface_imports (t : t) = t.cu_imports
@@ -42,8 +40,7 @@ module Bytecode = struct
       in
       let required =
         List.filter
-          (fun (Cmo_format.Compunit cu) ->
-             not (String.contains cu '.'))
+          (fun cu -> not (Symtable.Compunit.is_packed cu))
           required
       in
       List.map
@@ -135,7 +132,7 @@ module Bytecode = struct
            digest of file contents + unit name.
            Unit name is needed for .cma files, which produce several code
            fragments. *)
-        let Cmo_format.Compunit unit_name = compunit.cu_name in
+        let unit_name = Symtable.Compunit.name compunit.cu_name in
         let digest = Digest.string (file_digest ^ unit_name) in
         let events =
           if compunit.cu_debug = 0 then [| |]

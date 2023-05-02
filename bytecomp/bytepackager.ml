@@ -31,7 +31,7 @@ type error =
     Forward_reference of string * compunit
   | Multiple_definition of string * compunit
   | Not_an_object_file of string
-  | Illegal_renaming of string * string * string
+  | Illegal_renaming of compunit * string * compunit
   | File_not_found of string
 
 exception Error of error
@@ -73,7 +73,7 @@ let empty_state = {
    SETGLOBAL relocations that correspond to one of the units being
    consolidated. *)
 
-let ident_of_compunit (Compunit id) = Ident.create_persistent id
+let ident_of_compunit cu = Ident.create_persistent (Compunit.name cu)
 
 let rename_relocation packagename objfile mapping base (rel, ofs) =
   let rel' =
@@ -88,10 +88,9 @@ let rename_relocation packagename objfile mapping base (rel, ofs) =
           (* PR#5276: unique-ize dotted global names, which appear
              if one of the units being consolidated is itself a packed
              module. *)
-          let Compunit name = cu in
-          if String.contains name '.' then
+          if Compunit.is_packed cu then
             let new_cu_name =
-              Compunit (packagename ^ "." ^ name)
+              Compunit (packagename ^ "." ^ (Compunit.name cu))
             in
             Reloc_getcompunit new_cu_name
           else
@@ -105,9 +104,8 @@ let rename_relocation packagename objfile mapping base (rel, ofs) =
           else Reloc_setcompunit mapped_modname.packed_modname
         with Not_found ->
           (* PR#5276, as above *)
-          let Compunit name = cu in
-          if String.contains name '.' then
-            let new_name = packagename ^ "." ^ name in
+          if Compunit.is_packed cu then
+            let new_name = packagename ^ "." ^ (Compunit.name cu) in
             Reloc_setcompunit (Compunit new_name)
           else
             rel
@@ -135,7 +133,10 @@ type pack_member =
     pm_kind: pack_member_kind }
 
 let read_member_info targetname file =
-  let name = String.capitalize_ascii(Filename.basename(chop_extensions file)) in
+  let member_name =
+    String.capitalize_ascii(Filename.basename(chop_extensions file))
+  in
+  let member_compunit = Compunit member_name in
   let kind =
     (* PR#7479: make sure it is either a .cmi or a .cmo *)
     if Filename.check_suffix file ".cmi" then
@@ -151,16 +152,16 @@ let read_member_info targetname file =
         let compunit_pos = input_binary_int ic in
         seek_in ic compunit_pos;
         let compunit = (input_value ic : compilation_unit) in
-        if compunit.cu_name <> (Compunit name)
+        if compunit.cu_name <> member_compunit
         then begin
-          let Compunit cu_name = compunit.cu_name in
-          raise(Error(Illegal_renaming(name, file, cu_name)))
+          raise(Error(Illegal_renaming
+            (member_compunit, file, compunit.cu_name)))
         end;
         PM_impl compunit)
     end in
-  let pm_ident = Compunit name in
-  let pm_packed_ident = Compunit (targetname ^ "." ^ name) in
-  { pm_file = file; pm_name = name; pm_kind = kind; pm_ident; pm_packed_ident }
+  let pm_packed_ident = Compunit (targetname ^ "." ^ member_name) in
+  { pm_file = file; pm_name = member_name; pm_kind = kind;
+    pm_ident = member_compunit; pm_packed_ident }
 
 (* Read the bytecode from a .cmo file.
    Write bytecode to channel [oc].
@@ -356,20 +357,20 @@ let package_files ~ppf_dump initial_env files targetfile =
 open Format
 
 let report_error ppf = function
-    Forward_reference(file, (Compunit ident)) ->
-      fprintf ppf "Forward reference to %s in file %a" ident
+    Forward_reference(file, (compunit)) ->
+      fprintf ppf "Forward reference to %s in file %a" (Compunit.name compunit)
         Location.print_filename file
-  | Multiple_definition(file, (Compunit ident)) ->
+  | Multiple_definition(file, compunit) ->
       fprintf ppf "File %a redefines %s"
         Location.print_filename file
-        ident
+        (Compunit.name compunit)
   | Not_an_object_file file ->
       fprintf ppf "%a is not a bytecode object file"
         Location.print_filename file
   | Illegal_renaming(name, file, id) ->
       fprintf ppf "Wrong file naming: %a@ contains the code for\
                    @ %s when %s was expected"
-        Location.print_filename file name id
+        Location.print_filename file (Compunit.name name) (Compunit.name id)
   | File_not_found file ->
       fprintf ppf "File %s not found" file
 

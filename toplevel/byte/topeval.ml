@@ -273,8 +273,7 @@ and really_load_file recursive ppf name filename ic =
             | Reloc_getcompunit cu
               when not (Symtable.is_global_defined
                 (Symtable.Global.Glob_compunit cu)) ->
-                let Cmo_format.Compunit cu_name = cu in
-                let file = cu_name ^ ".cmo" in
+                let file = (Symtable.Compunit.name cu) ^ ".cmo" in
                 begin match Load_path.find_uncap file with
                 | exception Not_found -> ()
                 | file ->

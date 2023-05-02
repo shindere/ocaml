@@ -19,6 +19,8 @@ open Cmo_format
 
 module Compunit : sig
   type t = compunit
+  val name : t -> string
+  val is_packed : compunit -> bool
   module Set : Set.S with type elt = t
   module Map : Map.S with type key = t
 end

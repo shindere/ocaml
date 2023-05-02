@@ -51,8 +51,7 @@ let print_required_compunit (Compunit cu_name) =
   printf "\t%s\n" cu_name
 
 let print_cmo_infos cu =
-  let Compunit unit_name = cu.cu_name in
-  printf "Unit name: %s\n" unit_name;
+  printf "Unit name: %s\n" (Symtable.Compunit.name cu.cu_name);
   print_string "Interfaces imported:\n";
   List.iter print_name_crc cu.cu_imports;
   print_string "Required globals:\n";
