@@ -76,6 +76,13 @@ let empty_state = {
 let ident_of_compunit cu = Ident.create_persistent (Compunit.name cu)
 
 let rename_relocation packagename objfile mapping base (rel, ofs) =
+  (* PR#5276: unique-ize dotted global names, which appear if one of
+    the units being consolidated is itself a packed module. *)
+  let make_compunit_name_unique cu =
+    if Compunit.is_packed cu
+    then Compunit (packagename ^ "." ^ (Compunit.name cu))
+    else cu
+  in
   let rel' =
     match rel with
       | Reloc_getcompunit cu ->
@@ -84,32 +91,16 @@ let rename_relocation packagename objfile mapping base (rel, ofs) =
           if mapped_modname.processed
           then Reloc_getcompunit mapped_modname.packed_modname
           else raise(Error(Forward_reference(objfile, cu)))
-        with Not_found ->
-          (* PR#5276: unique-ize dotted global names, which appear
-             if one of the units being consolidated is itself a packed
-             module. *)
-          if Compunit.is_packed cu then
-            let new_cu_name =
-              Compunit (packagename ^ "." ^ (Compunit.name cu))
-            in
-            Reloc_getcompunit new_cu_name
-          else
-            rel
-        end
+        with Not_found -> Reloc_getcompunit (make_compunit_name_unique cu)
+      end
     | Reloc_setcompunit cu ->
-        begin try
+      begin try
           let mapped_modname = Compunit.Map.find cu mapping in
           if mapped_modname.processed
           then raise(Error(Multiple_definition(objfile, cu)))
           else Reloc_setcompunit mapped_modname.packed_modname
-        with Not_found ->
-          (* PR#5276, as above *)
-          if Compunit.is_packed cu then
-            let new_name = packagename ^ "." ^ (Compunit.name cu) in
-            Reloc_setcompunit (Compunit new_name)
-          else
-            rel
-        end
+        with Not_found -> Reloc_setcompunit (make_compunit_name_unique cu)
+      end        
     | Reloc_literal _ | Reloc_getpredef _ | Reloc_primitive _ ->
         rel in
   (rel', base + ofs)
