@@ -637,10 +637,11 @@ let link objfiles output_name =
   begin
     match Compunit.Map.bindings !missing_compunits with
     | [] -> ()
-    | (Compunit cu, Compunit cu_name) :: _ ->
+    | (Compunit unavailable, Compunit required_by) :: _ ->
         if DepSet.is_empty !badly_ordered_dependencies
         then
-            raise (Error (Required_module_unavailable (cu, cu_name)))
+            raise (Error (Required_module_unavailable
+              (unavailable, required_by)))
         else
             raise (Error (Wrong_link_order !badly_ordered_dependencies))
   end;
@@ -774,8 +775,9 @@ let report_error ppf = function
   | Cannot_open_dll file ->
       fprintf ppf "Error on dynamically loaded library: %a"
         Location.print_filename file
-  | Required_module_unavailable (s, m) ->
-      fprintf ppf "Module `%s' is unavailable (required by `%s')" s m
+  | Required_module_unavailable (unavailable, required_by) ->
+      fprintf ppf "Module `%s' is unavailable (required by `%s')"
+        unavailable required_by
   | Camlheader (msg, header) ->
       fprintf ppf "System error while copying file %s: %s" header msg
   | Wrong_link_order depset ->
