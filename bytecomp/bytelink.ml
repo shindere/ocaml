@@ -37,7 +37,7 @@ type error =
   | Custom_runtime
   | File_exists of filepath
   | Cannot_open_dll of filepath
-  | Required_module_unavailable of modname * modname
+  | Required_compunit_unavailable of (compunit * compunit)
   | Camlheader of string * filepath
   | Wrong_link_order of DepSet.t
   | Multiple_definition of compunit * filepath * filepath
@@ -637,11 +637,10 @@ let link objfiles output_name =
   begin
     match Compunit.Map.bindings !missing_compunits with
     | [] -> ()
-    | (Compunit unavailable, Compunit required_by) :: _ ->
+    | missing_dependency :: _ ->
         if DepSet.is_empty !badly_ordered_dependencies
         then
-            raise (Error (Required_module_unavailable
-              (unavailable, required_by)))
+            raise (Error (Required_compunit_unavailable missing_dependency))
         else
             raise (Error (Wrong_link_order !badly_ordered_dependencies))
   end;
@@ -775,7 +774,7 @@ let report_error ppf = function
   | Cannot_open_dll file ->
       fprintf ppf "Error on dynamically loaded library: %a"
         Location.print_filename file
-  | Required_module_unavailable (unavailable, required_by) ->
+  | Required_compunit_unavailable (Compunit unavailable, Compunit required_by) ->
       fprintf ppf "Module `%s' is unavailable (required by `%s')"
         unavailable required_by
   | Camlheader (msg, header) ->

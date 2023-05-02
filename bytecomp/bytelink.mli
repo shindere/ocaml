@@ -37,7 +37,7 @@ type error =
   | Custom_runtime
   | File_exists of filepath
   | Cannot_open_dll of filepath
-  | Required_module_unavailable of modname * modname
+  | Required_compunit_unavailable of (Cmo_format.compunit * Cmo_format.compunit)
   | Camlheader of string * filepath
   | Wrong_link_order of DepSet.t
   | Multiple_definition of Cmo_format.compunit * filepath * filepath
