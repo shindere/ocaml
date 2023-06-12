@@ -44,7 +44,7 @@ let implementation_label = ""
 module EvalBase = struct
 
   let eval_ident id =
-    if Ident.persistent id || Ident.global id then begin
+    if Ident.global id then begin
       let name = Ident.name id in
       let global =
         if Ident.persistent id
