@@ -29,8 +29,8 @@ type predef =
 
 type reloc_info =
   | Reloc_literal of Obj.t (* structured constant *)
-  | Reloc_getcompunit of compunit
-  | Reloc_getpredef of predef
+  | Reloc_getcompunit of compunit (* reference to a compunit *)
+  | Reloc_getpredef of predef (* reference to a predef *)
   | Reloc_setcompunit of compunit (* definition of a compunit *)
   | Reloc_primitive of string (* C primitive number *)
 
