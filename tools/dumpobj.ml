@@ -189,7 +189,7 @@ let print_setglobal_name ic =
     then print_string "<global table overflow>"
     else match !globals.(n) with
          | Glob glob -> print_string (Symtable.Global.description glob)
-         | _ -> print_string "???"
+         | Constant _ -> print_string "<unexpected constant>"
   end
 
 let print_primitive ic =
