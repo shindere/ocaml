@@ -209,7 +209,7 @@ let rename_append_pack_member packagename oc state m =
       let root = Path.Pident (Ident.create_persistent packagename) in
       let mapping = record_as_processed state.mapping id in
       let subst =
-        let id' = Compunit.ident_of_compunit id in
+        let id' = Compunit.to_ident id in
         Subst.add_module id' (Path.Pdot (root, Ident.name id')) state.subst
       in
       { state with subst; mapping }
@@ -218,7 +218,7 @@ let rename_append_pack_member packagename oc state m =
 
 let build_global_target ~ppf_dump oc target_name state components coercion =
   let components =
-    List.map (Option.map Compunit.ident_of_compunit) components
+    List.map (Option.map Compunit.to_ident) components
   in
   let lam =
     Translmod.transl_package
