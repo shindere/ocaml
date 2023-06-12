@@ -51,7 +51,7 @@ module EvalPath =
     exception Error
     let rec eval_address = function
     | Env.Aident id ->
-      begin match Symtable.Global.global_of_ident id with
+      begin match Symtable.Global.of_ident id with
         | Some global ->
           begin
             try Debugcom.Remote_value.global (Symtable.get_global_position

@@ -56,7 +56,7 @@ module Global = struct
     | Glob_compunit (Compunit cu) -> "compilation unit " ^ (quote cu)
     | Glob_predef (Predef_exn exn) -> "predefined exception " ^ (quote exn)
 
-  let global_of_ident id =
+  let of_ident id =
     let name = Ident.name id in
     if (Ident.is_predef id)
     then Some (Glob_predef (Predef_exn name))
