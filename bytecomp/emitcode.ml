@@ -165,7 +165,7 @@ and slot_for_getglobal id =
 and slot_for_setglobal id =
   let name = Ident.name id in
   let reloc_info =
-    if Ident.global id then (Reloc_setcompunit (Compunit name))
+    if Ident.persistent id then (Reloc_setcompunit (Compunit name))
     else assert false
   in
   enter reloc_info;
