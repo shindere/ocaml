@@ -28,6 +28,7 @@ module Compunit = struct
   type t = compunit
   let name (Compunit cu_name) = cu_name
   let is_packed (Compunit name) = String.contains name '.'
+  let ident_of_compunit (Compunit cu_name) = Ident.create_persistent cu_name
   module Set = Set.Make(struct type nonrec t = t let compare = compare end)
   module Map = Map.Make(struct type nonrec t = t let compare = compare end)
 end

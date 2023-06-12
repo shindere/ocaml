@@ -73,8 +73,6 @@ let empty_state = {
    SETGLOBAL relocations that correspond to one of the units being
    consolidated. *)
 
-let ident_of_compunit cu = Ident.create_persistent (Compunit.name cu)
-
 let rename_relocation packagename objfile mapping base (rel, ofs) =
   (* PR#5276: unique-ize dotted global names, which appear if one of
     the units being consolidated is itself a packed module. *)
@@ -211,7 +209,7 @@ let rename_append_pack_member packagename oc state m =
       let root = Path.Pident (Ident.create_persistent packagename) in
       let mapping = record_as_processed state.mapping id in
       let subst =
-        let id' = ident_of_compunit id in
+        let id' = Compunit.ident_of_compunit id in
         Subst.add_module id' (Path.Pdot (root, Ident.name id')) state.subst
       in
       { state with subst; mapping }
@@ -219,7 +217,9 @@ let rename_append_pack_member packagename oc state m =
 (* Generate the code that builds the tuple representing the package module *)
 
 let build_global_target ~ppf_dump oc target_name state components coercion =
-  let components = List.map (Option.map ident_of_compunit) components in
+  let components =
+    List.map (Option.map Compunit.ident_of_compunit) components
+  in
   let lam =
     Translmod.transl_package
       components (Ident.create_persistent target_name) coercion in
