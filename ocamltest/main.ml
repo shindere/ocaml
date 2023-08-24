@@ -118,6 +118,33 @@ let tests_to_skip = ref []
 let init_tests_to_skip () =
   tests_to_skip := String.words (Sys.safe_getenv "OCAMLTEST_SKIP_TESTS")
 
+let ci =
+  let ci =
+    match Sys.getenv "CI" with
+    | "true" -> true
+    | _ | (exception Not_found) -> false
+  and github_actions =
+    match Sys.getenv "GITHUB_ACTIONS" with
+    | "true" -> true
+    | _ | (exception Not_found) -> false
+  in
+  match (ci, github_actions) with
+  | true, true -> `Github_actions
+  | true, false -> `Unknown
+  | _ -> `Disabled
+
+let ci_set_error ?file ?line ?end_line ?title ?message () =
+  match ci with
+  | `Github_actions ->
+     let map k v acc = match v with
+       | Some v -> Printf.sprintf "%s=%s" k v :: acc
+       | None -> acc
+     in
+     let vars = map "title" title [] |> map "endLine" end_line
+                |> map "line" line |> map "file" file |> String.concat "," in
+     Printf.printf "::error %s::%s\n" vars (Option.value ~default:"ERROR" message)
+  | _ -> ()
+
 let test_file test_filename =
   let start = if Options.show_timings then Unix.gettimeofday () else 0.0 in
   let skip_test = List.mem test_filename !tests_to_skip in
@@ -200,6 +227,7 @@ let test_file test_filename =
   if not Options.log_to_stderr then close_out log;
   begin match summary with
   | Some_failure ->
+      ci_set_error ();
       if not Options.log_to_stderr then
         Sys.dump_file stderr ~prefix:"> " log_filename
   | No_failure | All_skipped ->
