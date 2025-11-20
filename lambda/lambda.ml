@@ -371,7 +371,7 @@ and lambda_event_kind =
 type program =
   { module_ident : Ident.t;
     main_module_block_size : int;
-    required_globals : Ident.Set.t;
+    required_compunits : Symtable.Compunit.Set.t;
     code : lambda }
 
 let const_int n = Const_int n

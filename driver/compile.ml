@@ -33,14 +33,14 @@ let to_bytecode i Typedtree.{structure; coercion; _} =
   |> Profile.(record transl)
     (Translmod.transl_implementation (Unit_info.modname i.target))
   |> Profile.(record ~accumulate:true generate)
-    (fun { Lambda.code = lambda; required_globals } ->
+    (fun { Lambda.code = lambda; required_compunits } ->
        lambda
        |> print_if i.ppf_dump Clflags.dump_rawlambda Printlambda.lambda
        |> Simplif.simplify_lambda
        |> print_if i.ppf_dump Clflags.dump_lambda Printlambda.lambda
        |> Bytegen.compile_implementation (Unit_info.modname i.target)
        |> print_if i.ppf_dump Clflags.dump_instr Printinstr.instrlist
-       |> fun bytecode -> bytecode, required_globals
+       |> fun bytecode -> bytecode, required_compuints
     )
 
 let emit_bytecode i (bytecode, required_globals) =

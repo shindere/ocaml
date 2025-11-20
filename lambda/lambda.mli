@@ -369,7 +369,7 @@ and lambda_event_kind =
 type program =
   { module_ident : Ident.t;
     main_module_block_size : int;
-    required_globals : Ident.Set.t;    (* Modules whose initializer side effects
+    required_compunits : Symtable.Compunit.Set.t;    (* Modules whose initializer side effects
                                           must occur before [code]. *)
     code : lambda }
 (* Lambda code for the middle-end.
