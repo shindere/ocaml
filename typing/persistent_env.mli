@@ -17,7 +17,7 @@
 open Misc
 
 module Consistbl : module type of struct
-  include Consistbl.Make (Misc.Stdlib.String)
+  include Consistbl.Make (String)
 end
 
 type error =
